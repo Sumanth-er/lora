@@ -1,24 +1,15 @@
-from huggingface_hub import snapshot_download, login
-import os
+"""Download the base VLM (Qwen2-VL-2B-Instruct, ~4.5 GB)."""
 
-# Login to Hugging Face
+import os
+from huggingface_hub import login, snapshot_download
+
 token = os.getenv("HF_TOKEN")
 if token:
     login(token=token)
-else:
-    try:
-        login()  # Interactive login if no token in env
-    except Exception as e:
-        print(f"Login skipped or failed: {e}")
 
-repo_id = "Qwen/Qwen3-VL-4B-Instruct"   # public model repo
-local_dir = "./models/Qwen3-VL-4B-Instruct"
+repo_id = "Qwen/Qwen2-VL-2B-Instruct"
+local_dir = "./models/Qwen2-VL-2B-Instruct"
 
-snapshot_download(
-    repo_id=repo_id,
-    local_dir=local_dir,
-    local_dir_use_symlinks=False,
-    resume_download=True
-)
+snapshot_download(repo_id=repo_id, local_dir=local_dir)
 
-print("Model downloaded at:", local_dir)
+print(f"Model downloaded at: {local_dir}")
